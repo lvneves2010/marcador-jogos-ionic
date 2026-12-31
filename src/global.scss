@@ -53,6 +53,19 @@ ion-modal.dialogo {
     margin: 16px 0 8px;
   }
 
+  /* "Menos pontos" precisa caber inteiro */
+  ion-segment-button {
+    --padding-start: 4px;
+    --padding-end: 4px;
+    min-width: 0;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+
+  ion-input {
+    --highlight-color-valid: var(--ion-color-primary);
+  }
+
   .acoes {
     display: flex;
     justify-content: flex-end;
@@ -78,6 +91,7 @@ ion-modal.dialogo {
   background: none;
   color: inherit;
   font: bold 20px/1.3 var(--ion-font-family, inherit);
+  outline: none;
 
   span {
     overflow: hidden;

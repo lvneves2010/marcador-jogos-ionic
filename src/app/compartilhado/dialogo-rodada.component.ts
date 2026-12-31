@@ -53,6 +53,11 @@ export class DialogoRodadaComponent implements OnInit {
     this.campos = this.nomes.map(() => ({ texto: '', negativo: false }));
   }
 
+  /** abre já digitando no primeiro jogador */
+  ionViewDidEnter(): void {
+    this.raiz.nativeElement.querySelector('ion-input')?.setFocus();
+  }
+
   soDigitos(campo: { texto: string }, alvo: unknown): void {
     const input = alvo as HTMLIonInputElement;
     const limpo = String(input.value ?? '').replace(/\D/g, '');

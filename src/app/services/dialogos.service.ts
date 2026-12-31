@@ -62,14 +62,26 @@ export class DialogosService {
   ): Promise<string | null> {
     const alerta = await this.alertas.create({
       header: titulo,
-      inputs: [{ name: 'v', value: inicial, placeholder: rotulo, attributes: atributos }],
+      inputs: [{
+        name: 'v',
+        value: inicial,
+        placeholder: rotulo,
+        attributes: { enterkeyhint: 'done', ...atributos }
+      }],
       buttons: [
         { text: 'Cancelar', role: 'cancel' },
         { text: 'OK', role: 'confirm' }
       ]
     });
     await alerta.present();
-    alerta.querySelector('input')?.focus();
+    const campo = alerta.querySelector('input');
+    // a tecla de confirmar do teclado vale como OK
+    campo?.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        alerta.dismiss({ values: { v: campo.value } }, 'confirm');
+      }
+    });
+    campo?.focus();
     const { role, data } = await alerta.onDidDismiss();
     return role === 'confirm' ? String(data.values.v).trim() : null;
   }
