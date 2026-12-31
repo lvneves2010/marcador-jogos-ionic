@@ -82,7 +82,12 @@ const zeros = (n: number) => Array<number>(n).fill(0);
       flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start;
       color: var(--cor);
     }
-    .pontos { font-size: clamp(36px, 60cqh, 120px); line-height: 1.1; font-weight: 500; color: var(--cor); }
+    .pontos {
+      line-height: 1.1; font-weight: 500; color: var(--cor);
+      font-size: 64px; /* WebView antiga: as linhas abaixo que ela não entender são ignoradas */
+      font-size: clamp(36px, 9vh, 96px);
+      font-size: clamp(36px, 60cqh, 120px);
+    }
     .mais { flex: none; width: 64px; height: 64px; margin-left: 16px; --background: var(--cor); }
     .mais ion-icon { font-size: 36px; }
     .quantos { display: flex; align-items: center; gap: 8px; padding: 8px 16px; }

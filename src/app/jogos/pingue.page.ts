@@ -31,7 +31,7 @@ import { PartidaPingue } from './partida-pingue';
         @for (j of [0, 1]; track j) {
           <!-- o lado inteiro é o botão de ponto: fácil de tocar no meio do jogo -->
           <div class="lado" role="button" [attr.aria-label]="'Ponto para ' + nomes[j]"
-            [style.--cor]="cores[j]" [class.destaque]="p.vencedor === j" (click)="ponto(j)">
+            [style.--cor]="cores[j]" [style.--fundo]="fundos[j]" [class.destaque]="p.vencedor === j" (click)="ponto(j)">
             <div class="quem">
               <button type="button" class="nome" (click)="$event.stopPropagation(); renomear(j)">
                 <span>{{ nomes[j] }}</span><ion-icon name="create"></ion-icon>
@@ -59,7 +59,7 @@ import { PartidaPingue } from './partida-pingue';
     .lado {
       flex: 1; min-height: 120px; container-type: size; display: flex; align-items: center;
       margin: 8px 16px 0; padding: 8px 16px; border: 2px solid var(--cor); border-radius: 12px;
-      background: color-mix(in srgb, var(--cor) 6%, #fff);
+      background: var(--fundo);
     }
     .destaque { background: #ffecb3; }
     .quem { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
@@ -67,7 +67,12 @@ import { PartidaPingue } from './partida-pingue';
     .games { display: flex; align-items: center; gap: 8px; }
     .saque { display: flex; align-items: center; gap: 4px; color: var(--cor); font-weight: bold; }
     .comecar { margin: 0; --color: var(--cor); --border-color: var(--cor); }
-    .pontos { font-size: clamp(48px, 70cqh, 140px); line-height: 1.1; font-weight: 500; color: var(--cor); }
+    .pontos {
+      line-height: 1.1; font-weight: 500; color: var(--cor);
+      font-size: 80px; /* WebView antiga: as linhas abaixo que ela não entender são ignoradas */
+      font-size: clamp(48px, 14vh, 112px);
+      font-size: clamp(48px, 70cqh, 140px);
+    }
   `
 })
 export class PinguePage implements OnInit {
@@ -76,6 +81,8 @@ export class PinguePage implements OnInit {
   private dialogos = inject(DialogosService);
 
   readonly cores = ['#2196f3', '#f44336'];
+  /** as mesmas cores bem claras, sem depender de color-mix (WebView antiga) */
+  readonly fundos = ['#f2f9fe', '#fef4f3'];
 
   nomes = ['Jogador 1', 'Jogador 2'];
   /** índice (0 ou 1) de quem fez cada ponto, em ordem. */
