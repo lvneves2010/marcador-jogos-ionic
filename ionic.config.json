@@ -1,0 +1,5 @@
+{
+  "name": "marcador-jogos",
+  "integrations": { "capacitor": {} },
+  "type": "angular"
+}

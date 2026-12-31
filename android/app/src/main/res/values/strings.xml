@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Marcador de Jogos</string>
+    <string name="title_activity_main">Marcador de Jogos</string>
+    <string name="package_name">br.com.hsi.marcadorjogos</string>
+    <string name="custom_url_scheme">br.com.hsi.marcadorjogos</string>
+</resources>
